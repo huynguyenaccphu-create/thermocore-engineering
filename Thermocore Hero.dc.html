@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #FFFFFF; font-family: 'Archivo', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; }
+    @keyframes tc-float-a { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(0,-18px) rotate(2deg); } }
+    @keyframes tc-float-b { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-10px,14px) rotate(-3deg); } }
+    @keyframes tc-float-c { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(12px,10px) rotate(2deg); } }
+    @media (max-width: 900px) {
+      .tc-hero-grid { grid-template-columns: 1fr !important; }
+      .tc-hero-visual { display: none !important; }
+      .tc-nav-links { display: none !important; }
+      .tc-stats-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .tc-cards-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;color:#53565A;">
+
+  <!-- NAV -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);border-bottom:1px solid #E3E6E8;">
+    <div style="max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="30" height="30" viewBox="0 0 30 30">
+          <polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#005EB8"/>
+          <polygon points="15,7 21,10.5 21,17.5 15,21 9,17.5 9,10.5" fill="#FFFFFF"/>
+        </svg>
+        <span style="font-size:20px;font-weight:800;color:#26282A;letter-spacing:-0.02em;">thermocore</span>
+      </div>
+
+      <nav class="tc-nav-links" style="display:flex;align-items:center;gap:36px;">
+        <a href="#services" style="color:#53565A;font-size:15px;font-weight:500;text-decoration:none;" style-hover="color:#009CBD;">Services</a>
+        <a href="#projects" style="color:#53565A;font-size:15px;font-weight:500;text-decoration:none;" style-hover="color:#009CBD;">Projects</a>
+        <a href="#standards" style="color:#53565A;font-size:15px;font-weight:500;text-decoration:none;" style-hover="color:#009CBD;">Standards</a>
+        <a href="#about" style="color:#53565A;font-size:15px;font-weight:500;text-decoration:none;" style-hover="color:#009CBD;">About</a>
+      </nav>
+
+      <a href="#contact" style="background:#005EB8;color:#FFFFFF;font-size:14px;font-weight:600;padding:11px 22px;border-radius:5px;text-decoration:none;white-space:nowrap;transition:background 0.2s;" style-hover="background:#009CBD;">Get a Consultation</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.05;" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="tc-hex-pattern" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+          <polygon points="28,2 52,17 52,48 28,63 4,48 4,17" fill="none" stroke="#005EB8" stroke-width="1.5"/>
+          <polygon points="0,50 24,65 24,96 0,111 -24,96 -24,65" fill="none" stroke="#005EB8" stroke-width="1.5"/>
+          <polygon points="56,50 80,65 80,96 56,111 32,96 32,65" fill="none" stroke="#005EB8" stroke-width="1.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#tc-hex-pattern)"/>
+    </svg>
+
+    <div class="tc-hero-grid" style="position:relative;max-width:1240px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;width:100%;">
+
+      <div style="opacity:{{ heroOpacity }};transform:{{ heroTransform }};transition:opacity 0.7s ease-out, transform 0.7s ease-out;">
+        <div style="color:#6B9E00;font-size:13px;font-weight:700;letter-spacing:0.14em;margin-bottom:18px;">MECHANICAL · HVAC · REFRIGERATION</div>
+        <h1 style="color:#005EB8;font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-0.02em;margin:0 0 22px 0;">Engineering healthy, efficient built environments</h1>
+        <p style="color:#53565A;font-size:18px;line-height:1.6;max-width:520px;margin:0 0 34px 0;">We design and commission chiller plants, VRF systems, cold storage facilities, and ventilation networks that keep critical spaces safe, efficient, and code-compliant — from concept through startup.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#contact" style="background:#005EB8;color:#FFFFFF;font-size:15px;font-weight:600;padding:15px 28px;border-radius:5px;text-decoration:none;transition:background 0.2s;" style-hover="background:#009CBD;">Get a Consultation</a>
+          <a href="#services" style="background:#FFFFFF;color:#005EB8;font-size:15px;font-weight:600;padding:15px 28px;border-radius:5px;text-decoration:none;border:1.5px solid #005EB8;transition:background 0.2s,color 0.2s;" style-hover="background:#EAF3FB;">View Our Services</a>
+        </div>
+      </div>
+
+      <div class="tc-hero-visual" style="position:relative;height:420px;display:flex;align-items:center;justify-content:center;">
+        <svg width="140" height="160" viewBox="0 0 140 160" style="position:absolute;top:10px;left:30px;animation:tc-float-a 7s ease-in-out infinite;">
+          <polygon points="70,4 132,40 132,120 70,156 8,120 8,40" fill="none" stroke="#005EB8" stroke-width="2.5"/>
+        </svg>
+        <svg width="120" height="138" viewBox="0 0 120 138" style="position:absolute;top:130px;left:170px;animation:tc-float-b 8s ease-in-out infinite;">
+          <polygon points="60,4 114,35 114,103 60,134 6,103 6,35" fill="none" stroke="#009CBD" stroke-width="2.5"/>
+        </svg>
+        <svg width="90" height="104" viewBox="0 0 90 104" style="position:absolute;top:250px;left:20px;animation:tc-float-c 6.5s ease-in-out infinite;">
+          <polygon points="45,3 86,26 86,78 45,101 4,78 4,26" fill="none" stroke="#84BD00" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="tc-stats-section" style="background:#F5F7F8;padding:72px 24px;">
+    <div class="tc-stats-grid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;">
+      <sc-for list="{{ stats }}" as="item" hint-placeholder-count="4">
+        <div style="text-align:center;opacity:{{ item.opacity }};transform:{{ item.transform }};transition:opacity 0.6s ease-out {{ item.delay }}, transform 0.6s ease-out {{ item.delay }};">
+          <div style="color:#84BD00;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.01em;">{{ item.value }}</div>
+          <div style="color:#53565A;font-size:14px;font-weight:500;margin-top:8px;">{{ item.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="padding:96px 24px;">
+    <div style="max-width:1240px;margin:0 auto;">
+      <div style="text-align:center;max-width:640px;margin:0 auto 56px auto;">
+        <div style="color:#6B9E00;font-size:13px;font-weight:700;letter-spacing:0.14em;margin-bottom:14px;">WHAT WE DELIVER</div>
+        <h2 style="color:#005EB8;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-0.02em;margin:0;">Full-lifecycle mechanical engineering</h2>
+      </div>
+
+      <div class="tc-cards-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+        <sc-for list="{{ services }}" as="item" hint-placeholder-count="3">
+          <div style="position:relative;background:#FFFFFF;border:1px solid #E3E6E8;border-radius:6px;padding:36px 28px;opacity:{{ item.opacity }};transform:{{ item.cardTransform }};transition:opacity 0.6s ease-out {{ item.delay }}, transform 0.25s ease-out;" onMouseEnter="{{ item.onEnter }}" onMouseLeave="{{ item.onLeave }}" style-hover="transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,94,184,0.1);">
+            <div style="position:absolute;top:-1px;left:24px;right:24px;height:3px;background:#009CBD;transform:{{ item.borderTransform }};transform-origin:left;transition:transform 0.25s ease-out;border-radius:0 0 3px 3px;"></div>
+
+            <div style="position:relative;width:64px;height:64px;margin-bottom:22px;">
+              <svg width="64" height="64" viewBox="0 0 64 64" style="position:absolute;inset:0;">
+                <polygon points="32,2 60,17 60,47 32,62 4,47 4,17" fill="#F5F7F8" stroke="#005EB8" stroke-width="1.5"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" dangerouslySetInnerHTML="{{ item.iconHtml }}"></div>
+            </div>
+
+            <h3 style="color:#005EB8;font-size:19px;font-weight:700;margin:0 0 10px 0;letter-spacing:-0.01em;">{{ item.title }}</h3>
+            <p style="color:#53565A;font-size:15px;line-height:1.6;margin:0;">{{ item.description }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICONS = {
+  snowflake: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#005EB8" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="19.1" y2="4.9"/><line x1="2" y1="12" x2="22" y2="12"/><polyline points="9,4.5 12,2 15,4.5"/><polyline points="9,19.5 12,22 15,19.5"/></svg>',
+  wind: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#005EB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h9a2.5 2.5 0 1 0-2.5-2.5"/></svg>',
+  thermometer: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#005EB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2 2 0 1 0-4 0v11.26a4 4 0 1 0 4 0Z"/><line x1="12" y1="7" x2="12" y2="13"/></svg>'
+};
+
+class Component extends DCLogic {
+  state = {
+    statsIn: false,
+    cardsIn: false,
+    heroIn: false,
+    hoveredCard: -1,
+  };
+
+  componentDidMount() {
+    setTimeout(() => this.setState({ heroIn: true }), 50);
+
+    const checkVisible = () => {
+      const statsEl = document.getElementById('tc-stats-section');
+      const cardsEl = document.getElementById('services');
+      const vh = window.innerHeight;
+      if (!this.state.statsIn && statsEl) {
+        const r = statsEl.getBoundingClientRect();
+        if (r.top < vh * 0.85) this.setState({ statsIn: true });
+      }
+      if (!this.state.cardsIn && cardsEl) {
+        const r = cardsEl.getBoundingClientRect();
+        if (r.top < vh * 0.85) this.setState({ cardsIn: true });
+      }
+      if (this.state.statsIn && this.state.cardsIn && this._pollInterval) {
+        clearInterval(this._pollInterval);
+        this._pollInterval = null;
+      }
+    };
+
+    this._onScroll = () => checkVisible();
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    this._pollInterval = setInterval(checkVisible, 200);
+    setTimeout(checkVisible, 100);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+    if (this._pollInterval) clearInterval(this._pollInterval);
+  }
+
+  renderVals() {
+    const statsIn = this.state.statsIn;
+    const cardsIn = this.state.cardsIn;
+    const heroIn = this.state.heroIn;
+
+    const rawStats = [
+      { value: '120+', label: 'Projects delivered' },
+      { value: '15 MW', label: 'Cooling capacity engineered' },
+      { value: '40+', label: 'Registered engineers' },
+      { value: '98%', label: 'Client retention rate' },
+    ];
+
+    const stats = rawStats.map((s, i) => ({
+      ...s,
+      opacity: statsIn ? 1 : 0,
+      transform: statsIn ? 'translateY(0)' : 'translateY(16px)',
+      delay: (i * 0.1) + 's',
+    }));
+
+    const rawServices = [
+      {
+        title: 'Refrigeration & cold storage',
+        description: 'Ammonia and CO2 refrigeration systems, blast freezers, and cold chain facilities engineered for reliability and food safety compliance.',
+        icon: 'snowflake',
+      },
+      {
+        title: 'Ventilation & air quality',
+        description: 'Airflow modeling, ductwork design, and IAQ systems for critical, industrial, and commercial environments.',
+        icon: 'wind',
+      },
+      {
+        title: 'Thermal & process systems',
+        description: 'Chiller plant design, VRF systems, and process cooling engineered for peak-load efficiency and lifecycle cost.',
+        icon: 'thermometer',
+      },
+    ];
+
+    const services = rawServices.map((s, i) => ({
+      ...s,
+      opacity: cardsIn ? 1 : 0,
+      cardTransform: cardsIn ? 'translateY(0)' : 'translateY(20px)',
+      delay: (i * 0.1) + 's',
+      iconHtml: { __html: ICONS[s.icon] },
+      borderTransform: this.state.hoveredCard === i ? 'scaleX(1)' : 'scaleX(0)',
+      onEnter: () => this.setState({ hoveredCard: i }),
+      onLeave: () => this.setState({ hoveredCard: -1 }),
+    }));
+
+    return {
+      heroOpacity: heroIn ? 1 : 0,
+      heroTransform: heroIn ? 'translateY(0)' : 'translateY(14px)',
+      stats,
+      services,
+    };
+  }
+}
+</script>
+</body>
+</html>
