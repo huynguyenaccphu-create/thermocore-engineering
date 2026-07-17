@@ -30,34 +30,34 @@
 </helmet>
 
 <div style="width:100%;color:#53565A;">
-  
+
   <header style="background:#005EB8;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;color:#FFFFFF;">
     <div style="font-weight:800;font-size:18px;">Thermocore Admin</div>
     <div style="display:flex;gap:16px;">
       <a href="/" style="color:#FFF;text-decoration:none;font-size:14px;">View Site</a>
-      <a href="#" style="color:#FFF;text-decoration:none;font-size:14px;" onClick="{{ logout }}" style-display="{{ loggedIn ? 'block' : 'none' }}">Logout</a>
+      <a href="#" style="color:#FFF;text-decoration:none;font-size:14px;display:{{ logoutDisplay }};" onClick="{{ logout }}">Logout</a>
     </div>
   </header>
 
   <!-- LOGIN SCREEN -->
-  <div style-display="{{ !loggedIn ? 'flex' : 'none' }}" style="height:80vh;align-items:center;justify-content:center;">
+  <div style="display:{{ loginDisplay }};height:80vh;align-items:center;justify-content:center;">
     <div style="background:#FFFFFF;padding:40px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08);width:100%;max-width:400px;text-align:center;">
       <h2 style="color:#005EB8;margin:0 0 24px 0;">Admin Login</h2>
       <div style="color:red;font-size:13px;margin-bottom:12px;">{{ loginError }}</div>
-      <input type="text" class="input" placeholder="Username" bind="username" />
-      <input type="password" class="input" placeholder="Password" bind="password" />
+      <input type="text" class="input" placeholder="Username" value="{{ username }}" onInput="{{ setUsername }}" />
+      <input type="password" class="input" placeholder="Password" value="{{ password }}" onInput="{{ setPassword }}" onKeyDown="{{ loginKeyDown }}" />
       <button class="btn" style="width:100%;margin-top:12px;" onClick="{{ doLogin }}">Login</button>
     </div>
   </div>
 
   <!-- DASHBOARD -->
-  <div style-display="{{ loggedIn ? 'block' : 'none' }}" style="max-width:1240px;margin:24px auto;padding:0 24px;">
-    
+  <div style="display:{{ dashboardDisplay }};max-width:1240px;margin:24px auto;padding:0 24px;">
+
     <div style="display:flex;gap:16px;border-bottom:1px solid #E3E6E8;margin-bottom:24px;">
-      <div class="tab {{ activeTab === 'activities' ? 'active' : '' }}" onClick="{{ () => switchTab('activities') }}">Activities</div>
-      <div class="tab {{ activeTab === 'news' ? 'active' : '' }}" onClick="{{ () => switchTab('news') }}">News</div>
-      <div class="tab {{ activeTab === 'awards' ? 'active' : '' }}" onClick="{{ () => switchTab('awards') }}">Awards</div>
-      <div class="tab {{ activeTab === 'halloffame' ? 'active' : '' }}" onClick="{{ () => switchTab('halloffame') }}">Hall of Fame</div>
+      <div class="tab {{ tabClass.activities }}" data-tab="activities" onClick="{{ switchTabClick }}">Activities</div>
+      <div class="tab {{ tabClass.news }}" data-tab="news" onClick="{{ switchTabClick }}">News</div>
+      <div class="tab {{ tabClass.awards }}" data-tab="awards" onClick="{{ switchTabClick }}">Awards</div>
+      <div class="tab {{ tabClass.halloffame }}" data-tab="halloffame" onClick="{{ switchTabClick }}">Hall of Fame</div>
     </div>
 
     <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
@@ -81,8 +81,8 @@
             <td>{{ item.display_title }}</td>
             <td>{{ item.display_date }}</td>
             <td>
-              <button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;">Edit</button>
-              <button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;color:red;border-color:red;">Delete</button>
+              <button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;" data-id="{{ item.id }}" onClick="{{ editItemClick }}">Edit</button>
+              <button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;color:red;border-color:red;" data-id="{{ item.id }}" onClick="{{ deleteItemClick }}">Delete</button>
             </td>
           </tr>
         </sc-for>
@@ -91,34 +91,34 @@
 
   </div>
 
-  <!-- ADD MODAL -->
-  <div class="modal" style-display="{{ isModalOpen ? 'flex' : 'none' }}">
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal" style="display:{{ modalDisplay }};">
     <div class="modal-content">
-      <h3 style="margin:0 0 20px 0;color:#005EB8;">Add New {{ activeTab }}</h3>
-      
-      <div style-display="{{ activeTab === 'activities' ? 'block' : 'none' }}">
-        <input type="text" class="input" placeholder="Title" bind="form.title" />
-        <input type="date" class="input" placeholder="Event Date" bind="form.event_date" />
-        <input type="text" class="input" placeholder="Location" bind="form.event_location" />
-        <textarea class="input" placeholder="Description" rows="3" bind="form.description"></textarea>
+      <h3 style="margin:0 0 20px 0;color:#005EB8;text-transform:capitalize;">{{ modalTitle }}</h3>
+
+      <div style="display:{{ formDisplay.activities }};">
+        <input type="text" class="input" placeholder="Title" value="{{ form.title }}" data-field="title" onInput="{{ setFormField }}" />
+        <input type="date" class="input" placeholder="Event Date" value="{{ form.event_date }}" data-field="event_date" onInput="{{ setFormField }}" />
+        <input type="text" class="input" placeholder="Location" value="{{ form.event_location }}" data-field="event_location" onInput="{{ setFormField }}" />
+        <textarea class="input" placeholder="Description" rows="3" value="{{ form.description }}" data-field="description" onInput="{{ setFormField }}"></textarea>
       </div>
 
-      <div style-display="{{ activeTab === 'news' ? 'block' : 'none' }}">
-        <input type="text" class="input" placeholder="Title" bind="form.title" />
-        <input type="date" class="input" placeholder="Publish Date" bind="form.publish_date" />
-        <textarea class="input" placeholder="Content" rows="3" bind="form.content"></textarea>
+      <div style="display:{{ formDisplay.news }};">
+        <input type="text" class="input" placeholder="Title" value="{{ form.title }}" data-field="title" onInput="{{ setFormField }}" />
+        <input type="date" class="input" placeholder="Publish Date" value="{{ form.publish_date }}" data-field="publish_date" onInput="{{ setFormField }}" />
+        <textarea class="input" placeholder="Content" rows="3" value="{{ form.content }}" data-field="content" onInput="{{ setFormField }}"></textarea>
       </div>
 
-      <div style-display="{{ activeTab === 'awards' ? 'block' : 'none' }}">
-        <input type="text" class="input" placeholder="Award Name" bind="form.award_name" />
-        <input type="text" class="input" placeholder="Year" bind="form.year" />
-        <textarea class="input" placeholder="Description" rows="3" bind="form.description"></textarea>
+      <div style="display:{{ formDisplay.awards }};">
+        <input type="text" class="input" placeholder="Award Name" value="{{ form.award_name }}" data-field="award_name" onInput="{{ setFormField }}" />
+        <input type="text" class="input" placeholder="Year" value="{{ form.year }}" data-field="year" onInput="{{ setFormField }}" />
+        <textarea class="input" placeholder="Description" rows="3" value="{{ form.description }}" data-field="description" onInput="{{ setFormField }}"></textarea>
       </div>
 
-      <div style-display="{{ activeTab === 'halloffame' ? 'block' : 'none' }}">
-        <input type="text" class="input" placeholder="Full Name" bind="form.full_name" />
-        <input type="text" class="input" placeholder="Position" bind="form.position" />
-        <textarea class="input" placeholder="Biography" rows="3" bind="form.biography"></textarea>
+      <div style="display:{{ formDisplay.halloffame }};">
+        <input type="text" class="input" placeholder="Full Name" value="{{ form.full_name }}" data-field="full_name" onInput="{{ setFormField }}" />
+        <input type="text" class="input" placeholder="Position" value="{{ form.position }}" data-field="position" onInput="{{ setFormField }}" />
+        <textarea class="input" placeholder="Biography" rows="3" value="{{ form.biography }}" data-field="biography" onInput="{{ setFormField }}"></textarea>
       </div>
 
       <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
@@ -142,6 +142,7 @@ class Component extends DCLogic {
     activeTab: 'activities',
     items: [],
     isModalOpen: false,
+    editingId: null,
     form: {}
   };
 
@@ -151,6 +152,13 @@ class Component extends DCLogic {
       this.setState({ loggedIn: true, token });
       this.fetchItems('activities');
     }
+  }
+
+  authHeaders() {
+    return {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${this.state.token}`
+    };
   }
 
   doLogin() {
@@ -184,7 +192,7 @@ class Component extends DCLogic {
   fetchItems(tab) {
     let endpoint = `/api/${tab}`;
     if (tab === 'activities') endpoint += '?limit=50';
-    
+
     fetch(endpoint)
     .then(r => r.json())
     .then(data => {
@@ -200,7 +208,13 @@ class Component extends DCLogic {
   }
 
   openAddModal() {
-    this.setState({ isModalOpen: true, form: {} });
+    this.setState({ isModalOpen: true, editingId: null, form: {} });
+  }
+
+  openEditModal(id) {
+    const item = this.state.items.find(i => String(i.id) === String(id));
+    if (!item) return;
+    this.setState({ isModalOpen: true, editingId: item.id, form: { ...item } });
   }
 
   closeModal() {
@@ -209,12 +223,10 @@ class Component extends DCLogic {
 
   saveItem() {
     const tab = this.state.activeTab;
-    fetch(`/api/${tab}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${this.state.token}`
-      },
+    const id = this.state.editingId;
+    fetch(id ? `/api/${tab}/${id}` : `/api/${tab}`, {
+      method: id ? 'PUT' : 'POST',
+      headers: this.authHeaders(),
       body: JSON.stringify(this.state.form)
     })
     .then(r => r.json())
@@ -228,13 +240,56 @@ class Component extends DCLogic {
     });
   }
 
+  deleteItem(id) {
+    if (!confirm('Delete item #' + id + '?')) return;
+    fetch(`/api/${this.state.activeTab}/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${this.state.token}` }
+    })
+    .then(r => r.json())
+    .then(() => this.fetchItems(this.state.activeTab));
+  }
+
   renderVals() {
+    const { loggedIn, activeTab, isModalOpen, editingId } = this.state;
+    // The template resolver only supports paths/equality, so compute
+    // conditional classes and display values here.
+    const tabClass = {};
+    const formDisplay = {};
+    for (const tab of ['activities', 'news', 'awards', 'halloffame']) {
+      tabClass[tab] = activeTab === tab ? 'active' : '';
+      formDisplay[tab] = activeTab === tab ? 'block' : 'none';
+    }
     return {
-      loggedIn: this.state.loggedIn,
+      loggedIn,
+      username: this.state.username,
+      password: this.state.password,
       loginError: this.state.loginError,
-      activeTab: this.state.activeTab,
+      activeTab,
       items: this.state.items,
-      isModalOpen: this.state.isModalOpen
+      form: this.state.form,
+      loginDisplay: loggedIn ? 'none' : 'flex',
+      dashboardDisplay: loggedIn ? 'block' : 'none',
+      logoutDisplay: loggedIn ? 'block' : 'none',
+      modalDisplay: isModalOpen ? 'flex' : 'none',
+      modalTitle: (editingId ? 'Edit ' : 'Add New ') + activeTab,
+      tabClass,
+      formDisplay,
+      // Event handlers (templates cannot call methods directly)
+      doLogin: () => this.doLogin(),
+      loginKeyDown: (e) => { if (e.key === 'Enter') this.doLogin(); },
+      logout: (e) => { e.preventDefault(); this.logout(); },
+      setUsername: (e) => this.setState({ username: e.target.value }),
+      setPassword: (e) => this.setState({ password: e.target.value }),
+      switchTabClick: (e) => this.switchTab(e.currentTarget.dataset.tab),
+      openAddModal: () => this.openAddModal(),
+      closeModal: () => this.closeModal(),
+      saveItem: () => this.saveItem(),
+      setFormField: (e) => this.setState({
+        form: { ...this.state.form, [e.currentTarget.dataset.field]: e.target.value }
+      }),
+      editItemClick: (e) => this.openEditModal(e.currentTarget.dataset.id),
+      deleteItemClick: (e) => this.deleteItem(e.currentTarget.dataset.id)
     };
   }
 }

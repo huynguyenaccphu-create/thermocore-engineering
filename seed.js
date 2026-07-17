@@ -1,4 +1,4 @@
-const db = require('./db');
+const db = require('./src/config/database');
 
 const POSTS = [
   { title: 'Chính thức ra mắt ASHRAE Student Branch – IUH', publish_date: '2026-07-12', category_id: 1, content: 'Chi hội sinh viên ASHRAE tại Trường Đại học Công nghiệp TP.HCM chính thức được thành lập, mở ra cơ hội kết nối sinh viên ngành Nhiệt – Lạnh với cộng đồng HVAC&R toàn cầu.', thumbnail: 'featured photo' },

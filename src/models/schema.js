@@ -1,17 +1,8 @@
-const sqlite3 = require('sqlite3').verbose();
-const path = require('path');
 const bcrypt = require('bcrypt');
+const config = require('../config');
 
-const dbPath = path.resolve(__dirname, 'database.sqlite');
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error('Error connecting to the database:', err.message);
-  } else {
-    console.log('Connected to the SQLite database.');
-  }
-});
-
-const initializeDB = () => {
+// Creates all tables (if missing) and seeds the default admin account and categories.
+const init = (db) => {
   db.serialize(() => {
     // 1. Users
     db.run(`CREATE TABLE IF NOT EXISTS users (
@@ -24,9 +15,9 @@ const initializeDB = () => {
     // Create default admin if not exists
     db.get("SELECT * FROM users WHERE username = 'admin'", (err, row) => {
       if (!row) {
-        const hash = bcrypt.hashSync('admin123', 10);
-        db.run(`INSERT INTO users (username, password_hash) VALUES ('admin', ?)`, [hash]);
-        console.log('Created default admin user (admin / admin123)');
+        const hash = bcrypt.hashSync(config.defaultAdminPassword, 10);
+        db.run(`INSERT INTO users (username, password_hash, role) VALUES ('admin', ?, 'admin')`, [hash]);
+        console.log('Created default admin user (admin)');
       }
     });
 
@@ -136,6 +127,4 @@ const initializeDB = () => {
   });
 };
 
-initializeDB();
-
-module.exports = db;
+module.exports = { init };
